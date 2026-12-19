@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FINVORA makes money, finance and markets easier to understand for learners everywhere.">
+<title>FINVORA — Understand Money. Build Your Future.</title>
+<style>
+:root{--navy:#172B25;--navy2:#172B25;--green:#087F68;--green2:#087F68;--gold:#087F68;--paper:#F3F7F5;--ink:#172B25;--muted:#63756e;--line:#e1eae5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}.container{width:min(1120px,92%);margin:auto}
+header{background:rgba(255,255,255,.97);color:var(--ink);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff18}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;font-size:1.35rem;letter-spacing:.4px}.brand span{color:var(--green)}.navlinks{display:flex;gap:24px;font-size:.92rem;color:#40564e}.navlinks a:hover{color:var(--green)}.menu{display:none;background:none;border:1px solid #cbd9d2;color:var(--ink);padding:7px 10px;border-radius:8px}
+.hero{background:linear-gradient(135deg,#F3F7F5,#ffffff 70%);color:var(--ink);padding:86px 0 78px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px}.eyebrow{color:var(--green);text-transform:uppercase;letter-spacing:2px;font-size:.76rem;font-weight:800}.hero h1{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.07;letter-spacing:-2px;margin:16px 0}.hero h1 em{font-style:normal;color:var(--green)}.hero p{color:#52665e;font-size:1.1rem;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:9px;padding:13px 19px;font-weight:750;cursor:pointer;display:inline-block}.primary{background:var(--green2);color:white}.primary:hover{background:#168b63}.secondary{border:1px solid #ffffff70;color:white;background:transparent}.hero-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;backdrop-filter:blur(8px);box-shadow:0 20px 60px #0002}.hero-card .big{font-size:2.2rem;font-weight:850;color:var(--green)}.mini-bars{display:flex;align-items:end;gap:9px;height:95px;margin:20px 0 8px}.mini-bars i{display:block;flex:1;background:linear-gradient(#55b99b,#087F68);border-radius:6px 6px 2px 2px}.hero-card small{color:#52665e}
+section{padding:70px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 36px}.section-head .eyebrow{color:var(--green)}h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.15;margin:10px 0 12px;letter-spacing:-.8px}.section-head p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{border:1px solid var(--line);border-radius:15px;padding:23px;background:white;transition:.2s}.feature:hover{transform:translateY(-4px);box-shadow:0 15px 35px #1020300d}.feature .icon{width:44px;height:44px;border-radius:12px;background:#e8f5ef;color:var(--green);display:grid;place-items:center;font-size:1.3rem}.feature h3{margin:15px 0 6px}.feature p{color:var(--muted);font-size:.95rem;margin:0}
+.soft{background:var(--paper)}.learning-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.lesson{display:flex;gap:16px;align-items:flex-start;padding:20px;background:white;border:1px solid var(--line);border-radius:14px}.number{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#e6f4ed;color:var(--green);font-weight:850;display:grid;place-items:center}.lesson h3{margin:0 0 5px}.lesson p{margin:0;color:var(--muted);font-size:.92rem}
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}.panel{border:1px solid var(--line);border-radius:17px;padding:25px;background:#fff}.field{margin:16px 0}.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:7px}.field input,.field select{width:100%;padding:12px;border:1px solid #cfd8d4;border-radius:9px;font:inherit;background:white}.result{background:var(--navy);color:white;border-radius:17px;padding:28px;display:flex;flex-direction:column;justify-content:center}.result .amount{font-size:clamp(2rem,4vw,3rem);font-weight:850;color:#91dfb8;line-height:1.2}.result p{color:#52665e}.result .detail{border-top:1px solid #ffffff2b;margin-top:20px;padding-top:15px;color:#d8e3e8;font-size:.95rem}
+.quiz{max-width:720px;margin:auto;background:white;border:1px solid var(--line);padding:26px;border-radius:16px}.quiz-options{display:grid;gap:10px;margin:18px 0}.quiz-options button{text-align:left;border:1px solid var(--line);background:white;border-radius:9px;padding:12px 14px;font:inherit;cursor:pointer}.quiz-options button:hover{border-color:var(--green)}.quiz-options button.correct{background:#e8f7ef;border-color:#239968}.quiz-options button.wrong{background:#fff0ee;border-color:#d66b5f}.feedback{min-height:28px;font-weight:700}
+.cta{background:linear-gradient(120deg,#123a30,#142a3a);color:white;text-align:center}.cta p{color:#d4e2dc;max-width:650px;margin:12px auto 24px}
+footer{background:#0d1925;color:#c5d0d8;padding:30px 0;font-size:.88rem}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.disclaimer{font-size:.8rem;color:#aab8c2;max-width:760px;margin-top:12px}
+@media(max-width:760px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 5%;flex-direction:column;gap:15px}.navlinks.open{display:flex}.menu{display:block}.hero{padding:60px 0}.hero-grid,.calc-wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.learning-grid{grid-template-columns:1fr}.hero-card{max-width:440px}.nav{height:66px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1px}.panel,.quiz{padding:19px}section{padding:55px 0}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+  <a class="brand" href="#home">FIN<span>VORA</span></a>
+  <nav class="navlinks" id="navlinks"><a href="#learn">Learn</a><a href="#academy">Academy</a><a href="#calculator">Calculators</a><a href="#quiz">Knowledge Check</a></nav>
+  <button class="menu" id="menu" aria-label="Toggle navigation">Menu</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+  <div><div class="eyebrow">Financial literacy for everyone</div>
+    <h1>Understand money.<br><em>Build confidence.</em></h1>
+    <p>Finance doesn't have to be complicated. Learn how money works, understand financial markets and build confidence in everyday financial decisions — one simple lesson at a time.</p>
+    <div class="actions"><a class="btn primary" href="#learn">Start learning →</a><a class="btn secondary" href="#calculator">Try a calculator</a></div>
+  </div>
+  <div class="hero-card"><div class="eyebrow">Your learning journey</div><div class="big">One step at a time.</div><p>From everyday money decisions to understanding global financial markets.</p>
+    <div class="mini-bars"><i style="height:25%"></i><i style="height:39%"></i><i style="height:34%"></i><i style="height:57%"></i><i style="height:72%"></i><i style="height:88%"></i></div><small>Learn • Practise • Understand</small>
+  </div>
+</div></section>
+
+<section id="learn"><div class="container"><div class="section-head"><div class="eyebrow">Explore the essentials</div><h2>Money knowledge for real life</h2><p>Clear explanations, everyday examples and practical tools to help you understand important financial concepts.</p></div>
+<div class="grid">
+  <article class="feature"><div class="icon">₹</div><h3>Personal Finance</h3><p>Learn budgeting, saving, needs versus wants and how to plan your money.</p></article>
+  <article class="feature"><div class="icon">▤</div><h3>Banking Basics</h3><p>Understand bank accounts, UPI, interest, loans, credit and digital safety.</p></article>
+  <article class="feature"><div class="icon">↗</div><h3>Stock Market</h3><p>Discover shares, exchanges, indices, risk, diversification and market basics.</p></article>
+  <article class="feature"><div class="icon">◉</div><h3>Mutual Funds</h3><p>Understand mutual funds, SIPs, NAV, costs and how they differ from shares.</p></article>
+  <article class="feature"><div class="icon">⌁</div><h3>Economy Around You</h3><p>Explore inflation, GDP, RBI, taxes and how economic changes affect daily life.</p></article>
+  <article class="feature"><div class="icon">♧</div><h3>Financial Safety</h3><p>Recognise scams, protect personal information and learn to question unrealistic promises.</p></article>
+</div></div></section>
+
+<section class="soft" id="academy"><div class="container"><div class="section-head"><div class="eyebrow">Start from zero</div><h2>Your beginner learning path</h2><p>Build a strong foundation before moving to more advanced topics.</p></div>
+<div class="learning-grid">
+  <article class="lesson"><div class="number">01</div><div><h3>What is money?</h3><p>Why money exists, how we earn it and how we use it.</p></div></article>
+  <article class="lesson"><div class="number">02</div><div><h3>Budgeting and saving</h3><p>Track income and expenses; understand the purpose of savings.</p></div></article>
+  <article class="lesson"><div class="number">03</div><div><h3>Banking basics</h3><p>Savings accounts, UPI, deposits, loans and the role of banks.</p></div></article>
+  <article class="lesson"><div class="number">04</div><div><h3>Interest and inflation</h3><p>See how interest works and why prices can rise over time.</p></div></article>
+  <article class="lesson"><div class="number">05</div><div><h3>Investing foundations</h3><p>Risk, return, time horizon and diversification explained simply.</p></div></article>
+  <article class="lesson"><div class="number">06</div><div><h3>Stock market foundations</h3><p>Learn about stock exchanges, shares and market indices around the world.</p></div></article>
+</div></div></section>
+
+<section id="calculator"><div class="container"><div class="section-head"><div class="eyebrow">Learn by doing</div><h2>Compound interest calculator</h2><p>Explore how a starting amount may grow when interest is compounded. This is an educational estimate, not a return forecast.</p></div>
+<div class="calc-wrap"><div class="panel">
+  <div class="field"><label for="principal">Starting amount (₹)</label><input id="principal" type="number" min="0" max="100000000" value="10000"></div>
+  <div class="field"><label for="rate">Illustrative annual rate (%)</label><input id="rate" type="number" min="0" max="100" step=".1" value="8"></div>
+  <div class="field"><label for="years">Time period (years)</label><input id="years" type="number" min="1" max="100" value="10"></div>
+  <div class="field"><label for="frequency">Compounding frequency</label><select id="frequency"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4" selected>Quarterly</option><option value="12">Monthly</option></select></div>
+</div><div class="result" aria-live="polite"><div class="eyebrow">Illustrative future value</div><div class="amount" id="future">₹21,911</div><p id="summary">Your starting amount after 10 years at 8% compounded quarterly.</p><div class="detail" id="gain">Estimated growth: ₹11,911</div><div class="detail">Actual returns vary. Rates are not guaranteed, and inflation can reduce purchasing power.</div></div></div>
+</div></section>
+
+<section class="soft" id="quiz"><div class="container"><div class="section-head"><div class="eyebrow">Check your understanding</div><h2>One-minute finance quiz</h2><p>Start with a simple question. Learning is a journey, not a competition.</p></div>
+<div class="quiz"><strong id="question">What does inflation generally mean?</strong><div class="quiz-options" id="options">
+<button data-answer="0">A. A general rise in prices over time</button><button data-answer="1">B. A fall in every person's salary</button><button data-answer="2">C. The amount of money in a bank account</button>
+</div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn primary" id="next" style="display:none">Try another question</button></div>
+</div></section>
+<section class="cta"><div class="container"><div class="eyebrow">A financially confident world starts with learning</div><h2>Make money make sense.</h2><p>Build your knowledge, ask questions and take time to understand financial choices. Start with the basics and grow from there.</p><a class="btn primary" href="#academy">Explore the learning path →</a></div></section>
+</main>
+<footer><div class="container"><div class="footer-row"><strong>FINVORA</strong><span>Financial literacy for everyone.</span><span>Independent financial education</span></div><p class="disclaimer">Disclaimer: FINVORA is an educational website. Its content and calculator are for general learning only, not investment, tax or legal advice. The calculator uses illustrative assumptions and does not predict actual returns. Always verify financial information with reliable official sources and a qualified professional when needed.</p><p>© <span id="year"></span> FINVORA. Understand Money. Build Your Future.</p></div></footer>
+<script>
+const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
+function calculate(){
+ const p=Number(document.getElementById('principal').value), r=Number(document.getElementById('rate').value), y=Number(document.getElementById('years').value), n=Number(document.getElementById('frequency').value);
+ const valid=Number.isFinite(p)&&Number.isFinite(r)&&Number.isFinite(y)&&p>=0&&p<=1e8&&r>=0&&r<=100&&y>=1&&y<=100;
+ if(!valid){document.getElementById('future').textContent='Check inputs';document.getElementById('summary').textContent='Enter valid non-negative amounts, a rate from 0–100%, and 1–100 years.';document.getElementById('gain').textContent='';return;}
+ const value=p*Math.pow(1+(r/100)/n,n*y);
+ document.getElementById('future').textContent=money(value);
+ document.getElementById('summary').textContent=`₹${p.toLocaleString('en-IN')} after ${y} year(s), at an illustrative ${r}% annual rate compounded ${n===1?'yearly':n===2?'half-yearly':n===4?'quarterly':'monthly'}.`;
+ document.getElementById('gain').textContent='Estimated growth: '+money(value-p);
+}
+['principal','rate','years','frequency'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+const questions=[
+ {q:'What does inflation generally mean?',a:['A general rise in prices over time','A fall in every person’s salary','The amount of money in a bank account'],correct:0,why:'Inflation is a sustained increase in the general price level of goods and services.'},
+ {q:'What is a share?',a:['A type of bank loan','A unit of ownership in a company','A government tax'],correct:1,why:'A share represents a unit of ownership in a company.'},
+ {q:'What is diversification?',a:['Putting all money in one place','Avoiding every kind of financial product','Spreading investments across different assets'],correct:2,why:'Diversification means spreading exposure so one investment does not make up the whole portfolio.'}
+];
+let qi=0,answered=false;
+function showQuestion(){answered=false;const q=questions[qi];document.getElementById('question').textContent=q.q;const box=document.getElementById('options');box.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+i)+'. '+a;b.addEventListener('click',()=>answer(i,b));box.appendChild(b)});document.getElementById('feedback').textContent='';document.getElementById('next').style.display='none';}
+function answer(i,btn){if(answered)return;answered=true;const q=questions[qi];const buttons=[...document.querySelectorAll('#options button')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('correct')});if(i!==q.correct)btn.classList.add('wrong');document.getElementById('feedback').textContent=(i===q.correct?'Correct! ':'Not quite. ')+q.why;document.getElementById('next').style.display='inline-block';}
+document.getElementById('next').addEventListener('click',()=>{qi=(qi+1)%questions.length;showQuestion()});
+calculate();showQuestion();
+</script>
+</body></html>
