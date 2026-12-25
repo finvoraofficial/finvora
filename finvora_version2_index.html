@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FINVORA makes money, finance and the stock market easier to understand. Learn at your own pace.">
+  <title>FINVORA — Understand Money</title>
+  <style>
+    :root{--green:#087a52;--green-dark:#075c40;--mint:#eaf6f0;--ink:#14251e;--muted:#65736c;--line:#e5ece8;--white:#fff;--soft:#f7faf8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:1.35rem;font-weight:850;letter-spacing:-.06em}.brand span{color:var(--green)}
+    .links{display:flex;align-items:center;gap:27px;color:#45554d;font-size:.94rem}.links a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:12px 18px;background:var(--green);color:white;font-weight:700;cursor:pointer;transition:.2s}
+    .btn:hover{background:var(--green-dark);transform:translateY(-1px)}.btn-light{background:var(--mint);color:var(--green-dark)}.btn-light:hover{background:#d9eee3}
+    .menu{display:none;background:none;border:0;font-size:1.5rem;color:var(--ink)}
+    .hero{padding:86px 0 74px;background:radial-gradient(circle at 85% 15%,#e5f5eb 0,transparent 32%),linear-gradient(180deg,#fbfdfb,#fff)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-size:.82rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .dot{width:8px;height:8px;border-radius:50%;background:#20a66e}
+    h1{font-size:clamp(2.7rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.065em;margin:18px 0 22px;max-width:690px}
+    h1 em{font-style:normal;color:var(--green)}.lead{font-size:1.12rem;color:var(--muted);max-width:570px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;color:#66756d;font-size:.88rem}
+    .hero-card{background:white;border:1px solid var(--line);border-radius:22px;padding:27px;box-shadow:0 22px 60px rgba(14,67,44,.09);transform:rotate(1deg)}
+    .card-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.86rem}.pill{background:var(--mint);color:var(--green);padding:6px 10px;border-radius:99px;font-size:.75rem;font-weight:750}
+    .hero-card h3{font-size:1.3rem;margin:18px 0 4px}.big-number{font-size:2.25rem;font-weight:850;letter-spacing:-.05em;color:var(--green)}
+    .bars{height:120px;display:flex;align-items:end;gap:10px;margin:18px 0 10px;border-bottom:1px solid var(--line);padding:0 5px}
+    .bars i{display:block;flex:1;background:linear-gradient(180deg,#26a875,#d8f0e3);border-radius:7px 7px 0 0}
+    .bar-labels{display:flex;justify-content:space-between;color:#849189;font-size:.72rem}
+    section{padding:76px 0}.section-head{max-width:650px;margin-bottom:34px}.kicker{font-size:.78rem;color:var(--green);font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.12;letter-spacing:-.05em;margin:10px 0 14px}.section-head p{color:var(--muted);margin:0}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:25px;border:1px solid var(--line);border-radius:16px;background:white;transition:.2s}
+    .feature:hover{transform:translateY(-4px);box-shadow:0 16px 35px rgba(14,67,44,.07)}.icon{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:var(--mint);font-size:1.35rem}
+    .feature h3{margin:17px 0 7px;font-size:1.15rem}.feature p{margin:0;color:var(--muted);font-size:.94rem}.learn-link{display:inline-block;margin-top:17px;color:var(--green);font-weight:750;font-size:.9rem}
+    .soft{background:var(--soft)}.split{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
+    .lesson-list{display:grid;gap:12px}.lesson{display:flex;gap:15px;align-items:center;padding:17px;background:white;border:1px solid var(--line);border-radius:13px}
+    .lesson-num{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--mint);color:var(--green);font-weight:800;flex-shrink:0}
+    .lesson strong{display:block}.lesson small{color:var(--muted)}
+    .calculator{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 14px 38px rgba(14,67,44,.05)}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 22px}.tab{border:1px solid var(--line);background:white;color:#53635a;padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:700}.tab.active{background:var(--mint);border-color:#cce8d8;color:var(--green-dark)}
+    label{display:block;font-size:.88rem;font-weight:700;margin:14px 0 6px}.field{width:100%;border:1px solid #dce6e0;border-radius:9px;padding:12px;font:inherit;color:var(--ink);outline:none}.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #087a5218}
+    .result{margin-top:20px;background:var(--mint);border-radius:12px;padding:17px}.result small{color:var(--green-dark);font-weight:700}.result strong{display:block;font-size:1.8rem;color:var(--green-dark);letter-spacing:-.04em}
+    .note{font-size:.78rem;color:var(--muted);margin-top:12px}
+    .cta{background:var(--green-dark);color:white;border-radius:22px;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{margin:0 0 8px}.cta p{margin:0;color:#d4e8dd}.cta .btn{background:white;color:var(--green-dark);white-space:nowrap}
+    footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:800px){.hero-grid,.split{grid-template-columns:1fr}.hero{padding:60px 0}.hero-card{max-width:520px}.grid3{grid-template-columns:1fr 1fr}.links{display:none;position:absolute;top:72px;left:0;right:0;padding:20px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.nav>.btn{display:none}}
+    @media(max-width:560px){.wrap{width:min(100% - 30px,1120px)}section{padding:58px 0}.grid3{grid-template-columns:1fr}.cta{padding:28px;display:block}.cta .btn{margin-top:20px}.trust{gap:12px}.hero-card{padding:20px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">FIN<span>VORA</span></a>
+    <nav class="links" id="navLinks">
+      <a href="#learn">Learn finance</a><a href="#market">Stock market</a><a href="#tools">Calculators</a><a href="#about">About</a>
+    </nav>
+    <a class="btn" href="#learn">Start learning</a>
+    <button class="menu" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Financial knowledge for everyone</div>
+        <h1>Understand money.<br><em>Build your future.</em></h1>
+        <p class="lead">A clearer way to learn personal finance, understand the stock market and make more informed money decisions — one concept at a time.</p>
+        <div class="hero-actions"><a class="btn" href="#learn">Explore learning paths&nbsp; →</a><a class="btn btn-light" href="#tools">Try a calculator</a></div>
+        <div class="trust"><span>✓ Beginner friendly</span><span>✓ Clear explanations</span><span>✓ Learn at your pace</span></div>
+      </div>
+      <div class="hero-card">
+        <div class="card-top"><span>Your learning journey</span><span class="pill">FINVORA basics</span></div>
+        <h3>Small steps. Strong foundations.</h3>
+        <div class="big-number">01 — 04</div>
+        <div style="color:#65736c;font-size:.9rem">Start with the essentials of money</div>
+        <div class="bars"><i style="height:35%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:65%"></i><i style="height:74%"></i><i style="height:90%"></i><i style="height:100%"></i></div>
+        <div class="bar-labels"><span>Learn</span><span>Practice</span><span>Understand</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Your starting point</div><h2>Finance made easier to understand.</h2><p>Build useful knowledge with simple explanations, practical examples and concepts you can revisit anytime.</p></div>
+      <div class="grid3">
+        <article class="feature"><div class="icon">🪙</div><h3>Money basics</h3><p>Understand income, expenses, budgeting, saving and the value of planning ahead.</p><a class="learn-link" href="#basics">Explore the basics →</a></article>
+        <article class="feature"><div class="icon">🏦</div><h3>Banking explained</h3><p>Learn about bank accounts, interest, digital payments, credit and everyday banking.</p><a class="learn-link" href="#basics">Explore banking →</a></article>
+        <article class="feature"><div class="icon">📈</div><h3>Investing concepts</h3><p>Get introduced to risk, return, diversification and long-term investing principles.</p><a class="learn-link" href="#market">Explore concepts →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="basics">
+    <div class="wrap split">
+      <div><div class="kicker">Learn step by step</div><h2>Start with the essentials.</h2><p style="color:var(--muted)">You don't need prior knowledge. Begin with the fundamentals and build your understanding gradually.</p><a class="btn" href="#tools" style="margin-top:14px">Practice with a calculator</a></div>
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-num">01</span><div><strong>What is money?</strong><small>Its role in everyday life</small></div></div>
+        <div class="lesson"><span class="lesson-num">02</span><div><strong>Needs, wants and spending</strong><small>Understand where money goes</small></div></div>
+        <div class="lesson"><span class="lesson-num">03</span><div><strong>Budgeting and saving</strong><small>Plan money with purpose</small></div></div>
+        <div class="lesson"><span class="lesson-num">04</span><div><strong>Interest and compounding</strong><small>Understand how growth is calculated</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="market">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Stock market academy</div><h2>Understand the market before the headlines.</h2><p>Learn the language of the stock market and how its key parts work. Education first — not stock tips.</p></div>
+      <div class="grid3">
+        <article class="feature"><div class="icon">🏢</div><h3>What is a share?</h3><p>Learn what owning a small part of a company means and how shares are traded.</p></article>
+        <article class="feature"><div class="icon">🔄</div><h3>How the market works</h3><p>Explore exchanges, buyers, sellers, market orders and limit orders.</p></article>
+        <article class="feature"><div class="icon">⚖️</div><h3>Risk and diversification</h3><p>Understand uncertainty, spreading risk and why returns are never guaranteed.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="tools">
+    <div class="wrap split">
+      <div><div class="kicker">Interactive learning tool</div><h2>Try the growth calculator.</h2><p style="color:var(--muted)">Experiment with different amounts and time periods to understand how compounding works. Results are illustrations, not promises.</p>
+        <div class="feature" style="margin-top:22px"><strong>What you'll learn</strong><p style="margin-top:7px">How a starting amount, regular contributions, time and an assumed rate affect a mathematical projection.</p></div>
+      </div>
+      <div class="calculator">
+        <strong>Investment growth illustration</strong>
+        <div class="tabs"><button class="tab active" id="sipTab" onclick="setMode('sip')">Monthly amount</button><button class="tab" id="lumpTab" onclick="setMode('lump')">One-time amount</button></div>
+        <div id="monthlyFields">
+          <label for="monthly">Monthly contribution (₹)</label><input class="field" id="monthly" type="number" min="0" value="2000">
+        </div>
+        <div id="lumpFields" style="display:none">
+          <label for="lump">Starting amount (₹)</label><input class="field" id="lump" type="number" min="0" value="25000">
+        </div>
+        <label for="rate">Assumed annual rate (%)</label><input class="field" id="rate" type="number" min="0" max="30" step=".5" value="8">
+        <label for="years">Time period (years)</label><input class="field" id="years" type="number" min="1" max="50" value="10">
+        <button class="btn" style="width:100%;margin-top:18px" onclick="calculate()">Calculate illustration</button>
+        <div class="result" aria-live="polite"><small>Illustrative future value</small><strong id="total">₹0</strong><div id="invested" style="font-size:.85rem;color:#38634e">Total contributions: ₹0</div></div>
+        <p class="note">Assumes a constant rate and regular monthly compounding for illustration. Actual returns vary; taxes, fees and inflation are not included. This is an educational calculator, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="cta"><div><div class="kicker" style="color:#a9e5c6">The FINVORA approach</div><h2>Financial knowledge belongs to everyone.</h2><p>Clear language. Practical learning. Better understanding.</p></div><a class="btn" href="#learn">Start exploring →</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-row"><div><a class="brand" href="#home">FIN<span>VORA</span></a><div>Understand Money.</div></div><div>© <span id="year"></span> FINVORA. Learn responsibly.</div></div></footer>
+<script>
+  let mode='sip';
+  const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+  function setMode(next){mode=next;document.getElementById('monthlyFields').style.display=mode==='sip'?'block':'none';document.getElementById('lumpFields').style.display=mode==='lump'?'block':'none';document.getElementById('sipTab').classList.toggle('active',mode==='sip');document.getElementById('lumpTab').classList.toggle('active',mode==='lump');calculate();}
+  function calculate(){
+    const rate=Math.max(0,Math.min(30,Number(document.getElementById('rate').value)||0))/1200;
+    const years=Math.max(1,Math.min(50,Number(document.getElementById('years').value)||1));
+    let total=0,invested=0;
+    if(mode==='sip'){const p=Math.max(0,Number(document.getElementById('monthly').value)||0);const months=years*12;invested=p*months;total=rate===0?invested:p*((Math.pow(1+rate,months)-1)/rate)*(1+rate);}
+    else{const p=Math.max(0,Number(document.getElementById('lump').value)||0);invested=p;total=p*Math.pow(1+rate,years*12);}
+    document.getElementById('total').textContent=money(total);
+    document.getElementById('invested').textContent='Total contributions: '+money(invested)+' · Illustrative growth: '+money(Math.max(0,total-invested));
+  }
+  ['monthly','lump','rate','years'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+  document.getElementById('year').textContent=new Date().getFullYear();calculate();
+</script>
+</body>
+</html>
