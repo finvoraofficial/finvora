@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FINVORA — explore market concepts and company information in a beginner-friendly educational dashboard.">
+<title>FINVORA 3.0 | Indian Markets</title>
+<style>
+:root{--green:#087a52;--dark:#07583e;--bg:#f6faf8;--ink:#14251e;--muted:#65736c;--line:#e2ebe5;--soft:#eef7f2;--white:#fff;--gold:#fff8e5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:25px;font-weight:850;letter-spacing:-1px;color:var(--green);text-decoration:none}
+.navlinks{display:flex;gap:24px;flex-wrap:wrap}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+.navlinks a:hover{color:var(--green)}
+main{max-width:1100px;margin:0 auto;padding:38px 24px 60px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,42px);letter-spacing:-1.4px;margin:8px 0}
+.sub{color:var(--muted);margin:0 0 22px;font-size:16px}
+.notice{padding:13px 16px;background:var(--gold);border:1px solid #f0e5bf;border-radius:12px;color:#76652e;font-size:13px;line-height:1.5;margin:22px 0 30px}
+.section-title{font-size:20px;margin:28px 0 15px;letter-spacing:-.3px}
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 5px 18px #153c2710}
+.metric-label{font-size:13px;color:var(--muted)}
+.metric-value{font-size:27px;font-weight:800;letter-spacing:-.6px;margin:10px 0 5px}
+.metric-change{font-size:13px;color:var(--green);font-weight:650}
+.muted-small{font-size:12px;color:var(--muted);margin-top:7px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.9fr);gap:18px;align-items:start;margin-top:18px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 18px #153c2710}
+.panel h2{font-size:19px;margin:0 0 7px}
+.panel-intro{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:10px;margin-bottom:14px}
+input,select{width:100%;padding:12px 13px;border:1px solid #d9e5de;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #087a5218}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:13px 9px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}
+th{color:var(--muted);font-weight:700;font-size:12px}
+td strong{font-size:13px}
+.company-symbol{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--green);font-size:11px;font-weight:800;margin-right:9px;vertical-align:middle}
+.sector{display:block;color:var(--muted);font-size:11px;margin:3px 0 0 40px}
+.positive{color:var(--green);font-weight:700}
+.negative{color:#b44b42;font-weight:700}
+.star{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;cursor:pointer;color:#7c8982;font-size:16px}
+.star.active{color:#b47a00;background:#fff8e5;border-color:#f1dfaa}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:14px}
+.table-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.button{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer;font-size:13px}
+.button:hover{background:var(--dark)}
+.button.secondary{background:var(--soft);color:var(--green)}
+.side-card{margin-bottom:16px}
+.side-card p{font-size:14px;line-height:1.65;color:var(--muted)}
+.tip{background:var(--soft);border-radius:12px;padding:14px;color:#315b48;font-size:13px;line-height:1.6}
+.status{display:inline-block;background:#edf7f1;color:var(--green);border-radius:99px;padding:5px 9px;font-size:11px;font-weight:750}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px;border-top:1px solid var(--line);line-height:1.8}
+@media(max-width:760px){main{padding:28px 16px 45px}.nav{padding:14px 16px}.navlinks{gap:13px}.navlinks a{font-size:12px}.market-grid{grid-template-columns:1fr}.content-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.metric-value{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">FINVORA</a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#markets">Markets</a><a href="#watchlist">Watchlist</a><a href="#learning">About</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="eyebrow">FINVORA 3.0 · Learn the markets</div>
+  <h1>Indian Markets</h1>
+  <p class="sub">Understand the markets. Learn with confidence.</p>
+  <div class="notice"><strong>DEMO MODE</strong> — All displayed market values are illustrative examples. They are not live, delayed, or verified exchange data. This page is for education only.</div>
+
+  <section id="markets">
+    <h2 class="section-title">Market Overview</h2>
+    <div class="market-grid">
+      <article class="card"><div class="metric-label">NIFTY 50</div><div class="metric-value">24,500.00</div><div class="metric-change">+0.65% · Demo value</div><div class="muted-small">Illustrative index example</div></article>
+      <article class="card"><div class="metric-label">SENSEX</div><div class="metric-value">80,500.00</div><div class="metric-change">+0.42% · Demo value</div><div class="muted-small">Illustrative index example</div></article>
+      <article class="card"><div class="metric-label">BANK NIFTY</div><div class="metric-value">52,300.00</div><div class="metric-change">+0.31% · Demo value</div><div class="muted-small">Illustrative index example</div></article>
+    </div>
+  </section>
+
+  <section id="watchlist">
+    <h2 class="section-title">Explore Markets</h2>
+    <div class="content-grid">
+      <div class="panel">
+        <h2>Interactive Market Watchlist</h2>
+        <p class="panel-intro">Search example companies, filter by sector, or save names to your browser watchlist. All prices and changes below are fictional demo values.</p>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Search company (e.g. Infosys)" aria-label="Search companies">
+          <select id="sectorFilter" aria-label="Filter by sector">
+            <option value="all">All sectors</option>
+            <option value="IT">IT</option>
+            <option value="Banking">Banking</option>
+            <option value="Energy">Energy</option>
+            <option value="Auto">Auto</option>
+            <option value="FMCG">FMCG</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Demo value (₹)</th><th>Example change</th><th>Save</th></tr></thead>
+            <tbody id="watchlistBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">
+          <span id="resultCount" aria-live="polite">Showing companies</span>
+          <button class="button secondary" id="showAllBtn" type="button">Show all companies</button>
+        </div>
+      </div>
+      <aside>
+        <div class="panel side-card">
+          <span class="status">Interactive feature</span>
+          <h2 style="margin-top:13px">Your saved list</h2>
+          <p>Tap the star beside a company to add or remove it from your personal learning watchlist. Your choices are saved only in this browser on this device.</p>
+          <div class="tip" id="savedSummary" aria-live="polite">No companies saved yet. Try starring one in the table.</div>
+        </div>
+        <div class="panel side-card" id="learning">
+          <h2>Market Learning</h2>
+          <p>Learn how indices work, understand sectors, and explore what company information can tell you. Start with concepts before interpreting market numbers.</p>
+          <button class="button" type="button" id="learningBtn">Explore Learning</button>
+          <p id="learningMessage" class="muted-small" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>
+  FINVORA 3.0 · Financial knowledge for everyone.<br>
+  Educational demonstration only. Not investment advice. No real-time or exchange data is provided.
+</footer>
+<script>
+const companies = [
+  {name:"Reliance Industries",symbol:"RELI",sector:"Energy",price:1250.00,change:0.8},
+  {name:"Infosys",symbol:"INFO",sector:"IT",price:1500.00,change:0.5},
+  {name:"HDFC Bank",symbol:"HDFC",sector:"Banking",price:1700.00,change:0.3},
+  {name:"Tata Consultancy Services",symbol:"TCS",sector:"IT",price:3900.00,change:-0.2},
+  {name:"ICICI Bank",symbol:"ICIC",sector:"Banking",price:1120.00,change:0.6},
+  {name:"ITC",symbol:"ITC",sector:"FMCG",price:420.00,change:0.2},
+  {name:"Mahindra & Mahindra",symbol:"M&M",sector:"Auto",price:2850.00,change:-0.1},
+  {name:"Hindustan Unilever",symbol:"HUL",sector:"FMCG",price:2380.00,change:0.4}
+];
+const saved = new Set(JSON.parse(localStorage.getItem("finvoraSavedCompanies") || "[]"));
+const body = document.getElementById("watchlistBody");
+const searchInput = document.getElementById("searchInput");
+const sectorFilter = document.getElementById("sectorFilter");
+function renderWatchlist(){
+  const query = searchInput.value.trim().toLowerCase();
+  const sector = sectorFilter.value;
+  const filtered = companies.filter(c =>
+    (c.name.toLowerCase().includes(query) || c.symbol.toLowerCase().includes(query)) &&
+    (sector === "all" || c.sector === sector)
+  );
+  body.innerHTML = "";
+  if(!filtered.length){
+    body.innerHTML = '<tr><td colspan="4"><div class="empty">No matching companies. Try another search or sector.</div></td></tr>';
+  } else {
+    filtered.forEach(c => {
+      const tr = document.createElement("tr");
+      const changeClass = c.change >= 0 ? "positive" : "negative";
+      const changeText = (c.change > 0 ? "+" : "") + c.change.toFixed(1) + "%";
+      const isSaved = saved.has(c.symbol);
+      tr.innerHTML = `
+        <td><span class="company-symbol">${c.symbol}</span><strong>${c.name}</strong><span class="sector">${c.sector}</span></td>
+        <td>${c.price.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
+        <td class="${changeClass}">${changeText}</td>
+        <td><button class="star ${isSaved ? "active" : ""}" type="button" data-symbol="${c.symbol}" aria-label="${isSaved ? "Remove" : "Save"} ${c.name}" aria-pressed="${isSaved}">${isSaved ? "★" : "☆"}</button></td>`;
+      body.appendChild(tr);
+    });
+  }
+  document.getElementById("resultCount").textContent = `Showing ${filtered.length} of ${companies.length} example companies`;
+  updateSavedSummary();
+}
+function updateSavedSummary(){
+  const names = companies.filter(c => saved.has(c.symbol)).map(c => c.name);
+  const box = document.getElementById("savedSummary");
+  if(!names.length){box.textContent="No companies saved yet. Try starring one in the table.";}
+  else {box.textContent=`${names.length} saved: ${names.join(", ")}`;}
+}
+body.addEventListener("click", event => {
+  const button = event.target.closest("button[data-symbol]");
+  if(!button) return;
+  const symbol = button.dataset.symbol;
+  if(saved.has(symbol)) saved.delete(symbol); else saved.add(symbol);
+  localStorage.setItem("finvoraSavedCompanies",JSON.stringify([...saved]));
+  renderWatchlist();
+});
+searchInput.addEventListener("input",renderWatchlist);
+sectorFilter.addEventListener("change",renderWatchlist);
+document.getElementById("showAllBtn").addEventListener("click",()=>{
+  searchInput.value="";
+  sectorFilter.value="all";
+  renderWatchlist();
+});
+document.getElementById("learningBtn").addEventListener("click",()=>{
+  document.getElementById("learningMessage").textContent="Learning modules are coming next: indices, sectors, company basics and historical charts.";
+});
+renderWatchlist();
+</script>
+</body>
+</html>
