@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINVORA 3.0 | Indian Markets</title>
+<style>
+:root {
+  --green:#087a52;
+  --dark:#07583e;
+  --bg:#f7faf8;
+  --ink:#14251e;
+  --muted:#65736c;
+  --line:#e2ebe5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+header{
+  background:white;
+  border-bottom:1px solid var(--line);
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{font-size:25px;font-weight:800;color:var(--green)}
+.logo span{color:var(--ink)}
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  margin-left:20px;
+  font-size:14px;
+}
+main{max-width:1150px;margin:35px auto;padding:0 20px}
+h1{font-size:32px;margin-bottom:8px}
+.subtitle{color:var(--muted);margin-top:0}
+.notice{
+  background:#fff8e8;
+  border:1px solid #f0dfb7;
+  padding:13px 16px;
+  border-radius:10px;
+  color:#795b18;
+  font-size:13px;
+  margin:22px 0;
+}
+.section-title{font-size:19px;margin:30px 0 15px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+}
+.card small{color:var(--muted)}
+.value{font-size:26px;font-weight:700;margin:12px 0}
+.positive{color:var(--green);font-size:14px}
+.market-layout{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:18px;
+}
+table{width:100%;border-collapse:collapse}
+th,td{
+  text-align:left;
+  padding:15px 8px;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+th{color:var(--muted);font-weight:500}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:35px 15px;
+  font-size:13px;
+}
+button{
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:11px 16px;
+  border-radius:8px;
+  cursor:pointer;
+}
+@media(max-width:750px){
+  nav{display:none}
+  .grid{grid-template-columns:1fr}
+  .market-layout{grid-template-columns:1fr}
+  h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FIN<span>VORA</span></div>
+  <nav>
+    <a href="#markets">Markets</a>
+    <a href="#watchlist">Watchlist</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Indian Markets</h1>
+  <p class="subtitle">
+    Understand the markets. Learn with confidence.
+  </p>
+
+  <div class="notice">
+    DEMO MODE — All displayed market values are illustrative.
+    They are not live or delayed exchange data.
+  </div>
+
+  <h2 class="section-title">Market Overview</h2>
+
+  <section class="grid" id="markets">
+    <div class="card">
+      <small>NIFTY 50</small>
+      <div class="value">24,500.00</div>
+      <div class="positive">+0.65% · Demo value</div>
+    </div>
+
+    <div class="card">
+      <small>SENSEX</small>
+      <div class="value">80,500.00</div>
+      <div class="positive">+0.42% · Demo value</div>
+    </div>
+
+    <div class="card">
+      <small>BANK NIFTY</small>
+      <div class="value">52,300.00</div>
+      <div class="positive">+0.31% · Demo value</div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Explore Markets</h2>
+
+  <section class="market-layout">
+    <div class="card" id="watchlist">
+      <h3>Market Watchlist</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Instrument</th>
+            <th>Demo value</th>
+            <th>Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Reliance</td><td>1,250.00</td><td class="positive">+0.8%</td></tr>
+          <tr><td>Infosys</td><td>1,500.00</td><td class="positive">+0.5%</td></tr>
+          <tr><td>HDFC Bank</td><td>1,700.00</td><td class="positive">+0.3%</td></tr>
+          <tr><td>ITC</td><td>420.00</td><td class="positive">+0.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" id="about">
+      <h3>Market Learning</h3>
+      <p style="color:#65736c;line-height:1.7">
+        Learn how indices work, understand market movements
+        and explore company information.
+      </p>
+      <button onclick="alert('More learning features coming soon!')">
+        Explore Learning
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  FINVORA 3.0 · Financial knowledge for everyone.
+  <br><br>
+  Educational demonstration only. Not investment advice.
+</footer>
+
+</body>
+</html>
